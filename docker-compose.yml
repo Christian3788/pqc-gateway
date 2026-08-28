@@ -1,0 +1,21 @@
+services:
+  upstream-api:
+    image: hashicorp/http-echo
+    command: ["-text=Hello from Isolated Upstream Microservice!"]
+    networks:
+      - internal-net
+
+  pqc-gateway:
+    build: .
+    ports:
+      - "8443:8443"
+    environment:
+      - UPSTREAM_URL=http://upstream-api:5678
+    depends_on:
+      - upstream-api
+    networks:
+      - internal-net
+
+networks:
+  internal-net:
+    driver: bridge

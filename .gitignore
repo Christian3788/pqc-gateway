@@ -1,0 +1,15 @@
+# Go binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+pqc-gateway
+
+# Local certificates & private keys (optional - exclude if you generate them per environment)
+*.key
+*.pem
+
+# Test binaries & caches
+*.test
+.DS_Store
